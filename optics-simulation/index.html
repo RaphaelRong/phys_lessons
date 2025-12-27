@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>初中物理光学模拟 - 凸透镜与凹透镜成像</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>初中物理光学模拟实验室</h1>
+            <p>探索凸透镜与凹透镜的成像规律</p>
+        </header>
+
+        <main>
+            <div class="canvas-container">
+                <canvas id="opticsCanvas"></canvas>
+                <div class="lens-label">
+                    <span id="focalPointLeft">F</span>
+                    <span id="centerPoint">O</span>
+                    <span id="focalPointRight">F</span>
+                </div>
+            </div>
+
+            <div class="controls-panel">
+                <div class="control-group type-selector">
+                    <label>透镜类型：</label>
+                    <div class="radio-group">
+                        <label>
+                            <input type="radio" name="lensType" value="convex" checked>
+                            凸透镜
+                        </label>
+                        <label>
+                            <input type="radio" name="lensType" value="concave">
+                            凹透镜
+                        </label>
+                    </div>
+                </div>
+
+                <div class="sliders">
+                    <div class="control-group">
+                        <label for="focalLength">焦距 (f): <span id="focalLengthVal">100</span> mm</label>
+                        <input type="range" id="focalLength" min="50" max="200" value="100" step="10">
+                    </div>
+
+                    <div class="control-group">
+                        <label for="objectDistance">物距 (u): <span id="objectDistanceVal">200</span> mm</label>
+                        <input type="range" id="objectDistance" min="0" max="500" value="200" step="5">
+                    </div>
+
+                    <div class="control-group">
+                        <label for="objectHeight">物体高度 (h): <span id="objectHeightVal">60</span> mm</label>
+                        <input type="range" id="objectHeight" min="10" max="100" value="60" step="5">
+                    </div>
+                </div>
+
+                <div class="info-panel">
+                    <h3>成像结果分析</h3>
+                    <div class="result-grid">
+                        <div class="result-item">
+                            <span class="label">像距 (v):</span>
+                            <span class="value" id="imageDistanceResult">--</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="label">放大倍数 (M):</span>
+                            <span class="value" id="magnificationResult">--</span>
+                        </div>
+                        <div class="result-item full-width">
+                            <span class="label">成像性质:</span>
+                            <span class="value highlight" id="imageNatureResult">--</span>
+                        </div>
+                    </div>
+                    <div class="tips" id="tipsContent">
+                        <!-- 动态提示内容 -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
